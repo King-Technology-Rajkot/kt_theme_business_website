@@ -17,11 +17,20 @@
 
 <script>
 
-fetch("../navbar.html")
+fetch("../Navbar.html")
 .then(res => res.text())
 .then(data => {
 
-document.getElementById("navbar").innerHTML = data;
+const navbarEl = document.getElementById("navbar");
+navbarEl.innerHTML = data;
+navbarEl.querySelectorAll("[href],[src]").forEach(el => {
+  ["href", "src"].forEach(attr => {
+    const val = el.getAttribute(attr);
+    if (val && !/^(https?:|mailto:|tel:|#|\/|\.\.\/|javascript:)/i.test(val)) {
+      el.setAttribute(attr, "../" + val);
+    }
+  });
+});
 
 
 /* MOBILE MENU OPEN CLOSE */
@@ -193,7 +202,7 @@ GVIN MICRO KIT</div>
 
 <!-- leaf background -->
 <div class="absolute right-0 top-0 opacity-10">
-<img src="/src/footer_leaf.png" class="w-[400px]">
+<img src="../src/footer_leaf.png" class="w-[400px]">
 </div>
 
 <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-12 relative z-10">
